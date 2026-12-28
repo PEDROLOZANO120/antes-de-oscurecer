@@ -1,0 +1,64 @@
+# Antes de oscurecer
+
+Tablero para que el COE decida, a las 4 de la tarde, quién duerme hoy en otro lado por peligro de deslizamientos y aluviones. Cubre los 7 cantones de Esmeraldas y los 22 de Manabí, en Ecuador.
+
+**[Abrir el tablero](https://pedrolozano120.github.io/antes-de-oscurecer/)** · [Documento técnico en PDF](documento_tecnico.pdf) · [en Word](documento_tecnico.docx)
+
+> **No es una alerta oficial.** Apoya la decisión del COE. No reemplaza al INAMHI, a la Secretaría de Riesgos ni al ECU 911.
+
+![Vista del tablero](vista.png)
+
+## Qué hace
+
+- Mide la lluvia que ya cayó en 72 horas y la que se espera en la noche, por zonas de unos 11 km.
+- Dice si toca salir antes de oscurecer, preparar la salida o vigilar.
+- Muestra en el mapa qué manzanas están bajo una ladera o junto a una quebrada, y cuenta cuánta gente vive ahí.
+- Ordena las quebradas que conviene limpiar primero.
+- Llena ocho papeles listos para imprimir: hoja para la plenaria, resolución, mensajes, hojas de brigada y otros.
+
+Se abre en computadora o teléfono, sin instalar nada. También funciona como archivo, sin internet: en ese caso la lluvia se escribe a mano.
+
+## Cómo decide
+
+| Resultado | Cuándo |
+|---|---|
+| **Salir antes de oscurecer** | 72 horas con 30 mm o más y noche con 15 mm o más; o 72 horas con 150 mm o más; o pedido oficial de evacuar |
+| **Preparar la salida** | Noche con 15 mm o más; o 72 horas con 30 mm o más y noche con 8 mm o más; o 72 horas con 100 mm o más; o advertencia del INAMHI |
+| **Vigilar** | Todo lo demás. No significa «seguro» |
+
+## Qué tan bien funciona
+
+Se probó con 700 noches reales, de noviembre y diciembre de 2026, en 14 lugares.
+
+- Habría dicho «Salir» en 8 de las 9 noches con muertos, donde ocurrieron 55 de las 56 muertes.
+- Al escoger los límites sin mirar un temporal y probarlos en él, acierta en 7 de 9 noches y 50 de 56 muertes. Es la cifra más prudente.
+- «Salir» apareció en 179 de las 700 noches. En 68 de ellas llovió menos de 5 mm.
+
+## Límites
+
+- El INAMHI todavía no ha revisado los límites de lluvia.
+- No avisa las crecidas de la tarde, ni la crecida de ríos grandes, ni el oleaje.
+- No dice qué casa se va a caer. Un técnico debe revisar cada sector.
+- El mapa señala bien las laderas, se queda corto en quebradas y no muestra la inundación de los ríos.
+- Las personas son las del Censo 2022.
+
+El documento técnico explica los datos, el método, las pruebas y lo que falta.
+
+## Qué hay aquí
+
+| Archivo | Contenido |
+|---|---|
+| `index.html` | El tablero completo, en un solo archivo |
+| `documento_tecnico.pdf`, `.docx` | Cómo se usa, cómo se elaboró y cómo se probó |
+| `noches_probadas.csv` | Las 700 noches de prueba |
+| `codigo/` | Programa de la página, datos preparados, preparación y pruebas. Empiece por `codigo/LEEME.txt` |
+
+## Datos
+
+Lluvia: IMERG de la NASA, por GIBS. Pronóstico: Open-Meteo (CC BY 4.0). Relieve: Copernicus GLO-30, © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto por COPERNICUS de la Unión Europea y la ESA. Personas y manzanas: INEC. Nombres de lugares: © colaboradores de OpenStreetMap (ODbL). Cada dato conserva las condiciones de su fuente.
+
+## Autoría y uso
+
+Elaborado por Claude, inteligencia artificial de Anthropic, con la asesoría de Pedro Harrys Lozano Mendoza, docente de la Universidad Técnica Estatal de Quevedo (UTEQ), que trabaja en riesgos por lluvias, deslizamientos e inundaciones.
+
+La Prefectura de Esmeraldas, los COE, los municipios y cualquier institución pueden usarlo, copiarlo y adaptarlo sin costo, citando la autoría. Se entrega sin garantía. El código tiene [licencia MIT](LICENSE).

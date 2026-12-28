@@ -1,0 +1,94 @@
+Antes de oscurecer: código y datos (28 de diciembre de 2026)
+
+Para usar el tablero no hace falta esta carpeta. Basta con abrir la página.
+
+
+CAMBIAR LA PÁGINA
+
+1. Edite los archivos de «web» (página, estilo y programa) o de «datos».
+2. Desde esta carpeta:   python web/construir.py ../index.html
+3. Pruébela:             python pruebas/todas.py
+   Son 15 pruebas y tardan unos tres minutos. Necesitan Microsoft Edge, Python y
+   Playwright («pip install -r pruebas/requisitos.txt»).
+   «etiquetas.py» revisa aparte los nombres del gráfico de noches.
+
+La regla está en web/1_base.js (REGLA y PLUV) y en web/5_noche.js (NOC). Si el INAMHI
+cambia un límite, cámbielo ahí y en los textos de web/6_papeles.js y web/7_prueba.js.
+
+
+REPETIR LA PREPARACIÓN DE LOS DATOS
+
+Programas: Python 3.11 o más reciente y «pip install -r preparacion/requisitos.txt».
+Todo se guarda en la carpeta «trabajo». Para usar otra: variable ADO_TRABAJO.
+
+Originales que hay que conseguir (no están aquí por su tamaño):
+- Marco Geoestadístico Nacional 2026 del INEC, en GeoPackage:
+  trabajo/originales/MGN26_sirgas.gpkg (o la ruta que diga la variable ADO_MGN).
+- Censo 2022 por manzana y localidad, base para Redatam del INEC: C:\censo2022.
+- Lluvia horaria de las estaciones del INAMHI, solo para comparar el satélite:
+  trabajo/originales/estaciones_*.json (o la variable ADO_ESTACIONES), con esta forma:
+  {"estaciones":[{"clave","codigo","punto_obs","latitud","longitud"}],
+   "series":{clave:[[hora UTC, mm], ...]}}
+El relieve, el satélite, el pronóstico y los nombres de lugares se descargan solos.
+
+Desde la carpeta «preparacion», en este orden:
+
+ 1. Lluvia del satélite (hora UTC)
+    python imerg.py 2026-11-05T05:00 2026-11-23T04:30 p1.npz
+    python imerg.py 2026-11-23T05:00 2026-12-11T04:30 p2.npz
+    python imerg.py 2026-12-11T05:00 2026-12-28T00:30 p3.npz
+ 2. Pronóstico del día anterior
+    python pron_previo.py
+ 3. Edificaciones y manzanas de cada provincia (08 Esmeraldas, 13 Manabí)
+    python extraer_mgn.py 08 edif_p
+    python extraer_mgn.py 13 edif_p
+    python extraer_mgn.py 08 man_a
+    python extraer_mgn.py 13 man_a
+ 4. Relieve
+    python cop_dem.py esm  575010 9995010 778020 10166010 N01:W079,N01:W080,N00:W079,N00:W080,N00:W081,S01:W080,S01:W079
+    python cop_dem.py mann 520020 9910020 725010 10020000 S01:W080,S01:W081,N00:W080,N00:W081,S01:W079
+    python cop_dem.py mans 505020 9800010 665010 9915000  S01:W080,S01:W081,S02:W080,S02:W081
+ 5. Peligro de ladera
+    python laderas2.py esm 08 1.0
+    python laderas2.py mann 13 1.0
+    python laderas2.py mans 13 1.0
+ 6. Quebradas y ríos (uno por uno: cada uno usa cerca de 2 GB de memoria)
+    python quebradas2.py esm  9995010 10103000 esmS
+    python quebradas2.py esm  10103000 10166010 esmN
+    python quebradas2.py mann 9913000 10020000 mann
+    python quebradas2.py mans 9800010 9913000 mans
+    python cauces2.py
+ 7. Personas: abra censo08.spc y censo13.spc en Redatam y ejecútelos.
+    Copie censo_08b.csv y censo_13.csv a trabajo/censo.
+ 8. Nombres de lugares
+    python overpass.py esmeraldas
+    python overpass.py manabi
+    python osm_norte.py
+ 9. Manzanas, personas, puntos de encuentro y quebradas
+    python geom.py 08
+    python geom.py 13
+    python armar.py
+    python centros.py
+    python datos_app.py
+    python lineas.py
+    python limpiar.py
+10. Paquete para la página (los sectores y albergues se editan en previos.py)
+    python empaca.py
+    python empaca2.py
+11. Comprobación de la regla
+    python eventos.py            lluvia antes de cada muerte
+    python regla_final.py        tabla de las 700 noches
+    python hueco.py              la misma tabla, con el satélite atrasado seis horas
+    python tablas.py             colores, prueba.json y noches_probadas.csv
+    python margen.py             otros límites y un temporal fuera
+    python robusta.py            otras reglas y un modelo menos
+    python azar.py               comparación con el azar
+    python aromo.py              la muerte de El Aromo, fuera de los 14 lugares
+    python valida2.py            el mapa contra los sitios donde ya pasó algo
+    python inamhi_vs_imerg.py    satélite contra estaciones
+
+Al final copie paquete2.json, cantones.json, cmap.json y prueba.json de trabajo/datos
+a «datos», y vuelva a armar la página.
+
+El pronóstico y los nombres de OpenStreetMap se actualizan en su origen, así que al
+repetir los pasos 2 y 8 puede haber diferencias pequeñas.
