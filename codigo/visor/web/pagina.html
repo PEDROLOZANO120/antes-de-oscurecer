@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src __SELLOS__; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.open-meteo.com; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a34">
+<meta name="version" content="__VER__">
+<meta name="datos" content="__DAT__">
+<title>Visor de Manabí y Esmeraldas</title>
+<meta name="description" content="El agua, la lluvia, los peligros y la gente de los 29 cantones de Manabí y Esmeraldas, Ecuador. Apoya al tablero «Antes de oscurecer». No es una alerta oficial.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_EC"><meta property="og:url" content="https://pedrolozano120.github.io/antes-de-oscurecer/visor/">
+<meta property="og:title" content="Visor de Manabí y Esmeraldas"><meta property="og:description" content="El agua, la lluvia, los peligros y la gente, cantón por cantón. No es una alerta oficial."><meta property="og:image" content="https://pedrolozano120.github.io/antes-de-oscurecer/visor/vista.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Crect width='46' height='46' rx='10' fill='%231d2b55'/%3E%3Cpath d='M13 22a10 10 0 0 1 20 0z' fill='%23f3b322'/%3E%3Cpath d='M7 28q4-4 8 0t8 0 8 0 8 0M7 36q4-4 8 0t8 0 8 0 8 0' stroke='%236fa8f5' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<a class="salta" href="#agua">Ir al mapa</a>
+<header class="cab"><div class="cab-in">
+  <div class="marca"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="10" fill="#1d2b55"/><path d="M13 22a10 10 0 0 1 20 0z" fill="#f3b322"/><path d="M23 4v4M11 9l3 3M35 9l-3 3" stroke="#f3b322" stroke-width="2.600" stroke-linecap="round"/><path d="M7 28.500q4-4 8 0t8 0 8 0 8 0M7 36.500q4-4 8 0t8 0 8 0 8 0" stroke="#6fa8f5" stroke-width="2.800" fill="none" stroke-linecap="round"/></svg>
+    <div><b>Visor de Manabí y Esmeraldas</b><span>El agua, la lluvia y la gente, cantón por cantón</span></div></div>
+  <label class="sel">Cantón <select id="canton"></select></label>
+  <a class="btn oro" id="al-tablero" href="https://pedrolozano120.github.io/antes-de-oscurecer/"><span class="lar">Decidir hoy en el tablero</span><span class="cor">Tablero</span></a>
+</div></header>
+<nav class="tabs" aria-label="Partes del visor"><div>
+  <button data-s="agua" aria-current="true">Agua</button><button data-s="lluvia">Lluvia</button><button data-s="anios">Por año</button><button data-s="amenazas">Amenazas</button><button data-s="gente">Población</button><button data-s="reportes">Reportes</button><button data-s="parroquias">Parroquias</button><button data-s="metodo">Método</button><button data-s="descargas">Descargas</button>
+</div></nav>
+<div class="alarma si" id="fallo" role="alert" hidden></div>
+<noscript><div class="alarma si"><b>Este visor necesita JavaScript.</b> Actívelo en el navegador.</div></noscript>
+<div class="alarma si" id="viejo" role="alert" hidden><b>El visor no pudo abrir en este navegador.</b> Actualícelo, o use Chrome, Edge, Firefox o Safari de 2022 en adelante.</div>
+
+<section id="agua" class="agua" aria-label="Agua">
+  <div class="p1"><h1 id="tit">Cargando…</h1><p id="lead"></p>
+    <div class="modos" role="group" aria-label="Qué ver en el mapa"><button data-m="sube">Si sube el río</button><button data-m="dia">Fechas</button><button data-m="anio">Años</button></div>
+    <div id="mando"></div></div>
+  <div class="mapa-a"><div class="lienzo"><canvas id="m-agua" tabindex="0" aria-label="Mapa del agua en el cantón"></canvas>
+    <div class="zoom" data-z="agua"></div><div class="leyenda" id="ley-agua"></div><div class="carga-m" id="carga" role="status">Abriendo el cantón…</div></div></div>
+  <div class="p2" id="cifras"></div>
+  <div class="tiempo"><div class="mandos"><div class="fila"><button class="btn sec" id="t-ant" aria-label="Fecha anterior">‹</button><button class="btn" id="t-rep">Reproducir</button><button class="btn sec" id="t-sig" aria-label="Fecha siguiente">›</button></div><p class="nota" id="t-nota"></p></div>
+    <div class="linea-t"><svg id="linea" role="img" aria-label="Agua vista por el radar en cada fecha"></svg></div></div>
+</section>
+
+<main>
+<p class="oficial"><b>No es una alerta oficial.</b> Siga lo que digan las autoridades y, en una emergencia, llame al 911.</p>
+
+<section id="lluvia">
+  <h2 id="ll-t">La lluvia de las próximas 48 horas</h2><p class="baja" id="ll-l"></p>
+  <div class="aviso" id="ll-of"></div>
+  <div class="tres-l">
+    <div><div class="modos" role="group" aria-label="Qué ver en el mapa de lluvia"><button data-l="h48">48 horas</button><button data-l="d1">Día 1</button><button data-l="d2">Día 2</button><button data-l="p30">Probabilidad</button></div>
+      <div class="lienzo alto"><canvas id="m-lluvia" tabindex="0" aria-label="Mapa de lluvia de los 29 cantones"></canvas><div class="zoom" data-z="lluvia"></div><div class="leyenda" id="ley-lluvia"></div></div></div>
+    <div id="ll-can" class="blq"></div>
+    <div class="blq"><div class="fila entre"><h3>Los 29 cantones</h3><select class="c" id="ll-pr" aria-label="Provincia"><option value="">Las dos provincias</option><option>Esmeraldas</option><option>Manabí</option></select></div><div class="rueda corta"><table id="ll-tab"></table></div></div>
+  </div>
+</section>
+
+<section id="anios"><h2 id="an-t">Por año</h2><p class="baja" id="an-l"></p><div class="chicos" id="chicos"></div></section>
+
+<section id="amenazas"><h2 id="am-t">Tres peligros, un mismo mapa</h2><p class="baja" id="am-l"></p>
+  <div class="modos solo-tel" role="group" aria-label="Qué peligro ver"><button data-a="0">Inundación</button><button data-a="1">Orillas</button><button data-a="2">Deslizamiento</button></div>
+  <div class="tres" id="tres"></div>
+  <div class="ley" id="ley-am"></div>
+  <div class="blq"><h3>Lo que ya pasó aquí en esta temporada</h3><div id="am-ev"></div></div>
+</section>
+
+<section id="gente"><h2>Quién vive ahí</h2><p class="baja" id="ge-l"></p>
+  <div class="campos"><label class="todo">Buscar<input type="search" id="g-bus" placeholder="Recinto o barrio" autocomplete="off" list="g-lista"><datalist id="g-lista"></datalist></label>
+    <label class="todo">Qué pintar<select class="c" id="g-var"></select></label>
+    <label>Agua<select class="c" id="g-agua"></select></label>
+    <label>Lugares<select class="c" id="g-lug"><option value="">Ninguno</option><option value="esc">Escuelas y colegios</option><option value="sal">Salud</option><option value="rep">Lo reportado</option></select></label>
+    <button class="btn sec" id="g-var2" aria-pressed="false">Elegir varias</button></div>
+  <div class="mapa-g"><div class="lienzo alto"><canvas id="m-gente" tabindex="0" aria-label="Mapa de manzanas y poblados"></canvas><div class="zoom" data-z="gente"></div><div class="leyenda" id="ley-gente"></div></div><div class="blq" id="g-ficha"></div></div>
+</section>
+
+<section id="reportes"><h2>Lo que reportaron las autoridades, lugar por lugar</h2><p class="baja" id="re-l"></p>
+  <div class="fila"><div class="modos" id="re-f" role="group" aria-label="Tipo de evento"></div></div><div id="re-tab"></div></section>
+
+<section id="parroquias"><h2 id="pa-t">Parroquias</h2><p class="baja" id="pa-l"></p><div class="rueda"><table id="pa-tab"></table></div></section>
+
+<section id="metodo"><h2>Cómo se hizo y hasta dónde sirve</h2><div class="met" id="met"></div><h3>Fuentes</h3><ul class="fuentes" id="fuentes"></ul></section>
+
+<section id="descargas"><h2>Descargar</h2><p class="baja">Puede usarlos en Excel o en QGIS. Cite la fuente de cada dato.</p><div class="fila" id="desc"></div><p class="nota" id="desc-n" role="status"></p></section>
+<footer class="pie-g" id="pie"></footer>
+</main>
+<div class="tt" id="tt" hidden></div>
+<!--__DATOS__-->
+<script>/*__JS__*/</script>
+<script>if(!window.VISOR)document.getElementById('viejo').hidden=false</script>
+</body>
+</html>

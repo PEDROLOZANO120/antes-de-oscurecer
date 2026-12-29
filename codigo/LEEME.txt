@@ -1,4 +1,4 @@
-Antes de oscurecer: código y datos (versión 1.2, 29 de diciembre de 2026)
+Antes de oscurecer: código y datos (versión 1.3, 29 de diciembre de 2026)
 
 Para usar el tablero no hace falta esta carpeta. Basta con abrir la página.
 

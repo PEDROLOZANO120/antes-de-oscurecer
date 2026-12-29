@@ -33,7 +33,7 @@ function _dib(){
   for(const o of nombresLim(f,vb)){const t=(o.t===2?'Cantón ':'').concat(o.n).toUpperCase();const e=o.v>=9&&encaja(t,o,o.t===1?11.5:12.5,o.t===1?11.5:12.5,.085,600,2.3);if(!e)continue;if(rot(e.L,o.x,o.y,(o.t===0?'italic 500 13px ':o.t===1?'600 11.5px ':'600 12.5px ')+css('--texto'),o.t===0?COLS.agua:o.t===1?COLS['lim-t']:COLS.tinta2,0,1))vis.add(o.n)}
   try{c.letterSpacing='0px'}catch(e){}
   for(const l of D.lab){if((l[3]===1&&M.k<.018)||(l[3]===2&&M.k<.04)||(l[3]===3&&M.k<.09))continue;const[u,v]=PX(l[1],l[2]);rot(l[0],u,v,(l[3]?'500 12px ':'600 15px ')+css('--texto'),COLS.tinta2)}
-  if(M.k>.35)D.ref.forEach(r=>{if(r[3]===1)return;const[u,v]=PX(r[1],r[2]);rot(r[0].slice(0,34),u,v,'400 11px '+css('--texto'),COLS.tinta2)});
+  if(M.k>.35)D.ref.forEach(r=>{if(r[3]===1||!r[0])return;const[u,v]=PX(r[1],r[2]);rot(r[0].slice(0,34),u,v,'400 11px '+css('--texto'),COLS.tinta2)});
   // escala
   const m=[50,100,200,500,1e3,2e3,5e3,1e4,2e4].find(q=>q*M.k>=64)||2e4,lw=m*M.k;c.fillStyle=COLS.tinta;c.fillRect(12,14,lw,3);c.fillRect(12,10,2,11);c.fillRect(10+lw,10,2,11);c.font='600 12px '+css('--texto');c.textAlign='left';c.textBaseline='top';c.lineWidth=3;c.strokeStyle=COLS.mapa;const tx=m>=1e3?m/1e3+' km':m+' m';c.strokeText(tx,14,22);c.fillText(tx,14,22);
   // norte; y donde se esta, cuando el nombre no se alcanza a ver en el mapa
@@ -65,7 +65,7 @@ function clicMapa(a,b){
   if(M.ed){const D=DAT,s=new Set(M.ed.i);if(M.ed.r){const[x,y]=MP(a,b),I=[];for(let i=0;i<D.id.length;i++)if(D.p[i]>0&&Math.hypot(D.px[i]-x,D.py[i]-y)<=M.ed.r)I.push(i);const t=toca(a,b);if(t>=0&&D.p[t]>0&&!I.includes(t))I.push(t);const q=I.length&&I.every(i=>s.has(i));I.forEach(i=>q?s.delete(i):s.add(i))}else{const i=toca(a,b);if(i>=0&&D.p[i]>0)s.has(i)?s.delete(i):s.add(i)}M.ed.i=[...s];M.ed.av=s.size===n0?'Ahí no hay manzanas con gente. Acerque el mapa y toque encima de las casas.':'';barraEd();dibuja();return}
   const i=toca(a,b);verManzana(i)}
 const TREF={0:'',2:'Escuela o colegio',3:'Iglesia o templo',4:'Casa comunal o coliseo'};
-function cerca(i){const D=DAT,a=[];if(D.rf[i]>=0)a.push(`a ${nf(D.rd[i])} m de ${D.ref[D.rf[i]][0]}`);if(D.ob[i]>=0)a.push(D.ref[D.ob[i]][0]);return a.join(' · ')||'Sin referencia cercana'}
+function cerca(i){const D=DAT,a=[];if(D.rf[i]>=0&&D.ref[D.rf[i]][0])a.push(`a ${nf(D.rd[i])} m de ${D.ref[D.rf[i]][0]}`);if(D.ob[i]>=0&&D.ref[D.ob[i]][0])a.push(D.ref[D.ob[i]][0]);return a.join(' · ')||'Sin referencia cercana'}
 function porque(i){const D=DAT,a=[];if(D.nl[i]>0)a.push(`Ladera: ${D.H[i]>0?`unos ${nf(D.H[i])} m de desnivel`:'pendiente'}${D.ag[i]>0?`, ${nf(D.ag[i])}° de inclinación`:''}`);if(D.nq[i]>0)a.push(`Quebrada a unos ${nf(Math.max(D.dm[i],10))} m${D.am[i]>0?`; recoge agua de ${nf(D.am[i],1)} km²`:''}`);if(D.nr[i]>0)a.push('Río grande cerca y casi al mismo nivel');return a}
 // en la ficha de una manzana, uno o dos no se dicen con numero exacto: podria saberse de quien se habla
 const poc=(n,u='',v='')=>(n>0&&n<3?`1 o 2 ${v}`:pl(n,u,v)).trim();

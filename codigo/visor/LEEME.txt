@@ -1,0 +1,50 @@
+Visor de Manabí y Esmeraldas: código
+
+Para usar el visor no hace falta esta carpeta. Los datos de la página están en
+../../visor/datos (un archivo por cantón) y sus condiciones de uso, en
+../../visor/LICENCIA_DATOS.txt.
+
+
+CAMBIAR LA PÁGINA
+
+1. Edite los archivos de «web»: página, estilo y programa.
+2. Desde esta carpeta:   python web/arma.py
+   Escribe ../../visor/index.html y la copia de un solo archivo, y pone el sello del
+   programa. Si edita index.html directamente, el navegador no lo ejecutará.
+3. Pruébela:             python pruebas/probar_visor.py
+                         python pruebas/union.py      (el visor y el tablero juntos)
+   Necesitan Microsoft Edge, Python y Playwright.
+
+
+REPETIR LA PREPARACIÓN DE LOS DATOS
+
+Primero hay que tener los datos del tablero (../LEEME.txt), porque el visor usa sus
+manzanas, personas, nombres y límites. Después cree «trabajo/visor», copie ahí los
+programas de «preparacion» y ejecútelos en este orden. Son los que se usaron, tal cual.
+
+ 1. Malla de 30 m, parroquias y bloques         malla.py   bloques.py
+ 2. Mapa oficial de inundaciones (MAG)          mag2.py    mag3.py
+ 3. Relieve sin árboles ni casas (FABDEM)       fab2.py    fab4.py    fab3.py
+ 4. Altura sobre el río, por partes             hand.py esm | mann | mans
+                                                handf.py esm | mann | mans
+                                                hmag.py    une.py
+ 5. Personas y edificios en la malla, y vías    puntos.py  vias.py
+ 6. Radar Sentinel-1
+    lista de pasadas y zona que se mira         s1_lista.py   zona.py
+    época seca, temporada, 2026 y 2015-2025     s1.py ref 8   s1b.py nino 8
+                                                s1b.py h1 8   s1b.py h2 8
+    referencia, agua y control de calidad       ref1.py   agua2.py 0 1   calidad.py 0 1
+    agua por cantón                             canton.py
+ 7. Orillas que se come el río (JRC)            jrc1.py   soca.py   soca2.py   soca3.py
+ 8. Informes de la Secretaría de Riesgos        sngr2.py  sngr3.py  sngr5.py   lugares.py
+ 9. Lluvia: cuatro modelos contra estaciones    prev29.py ll1.py ll2.py ll3.py ll4.py
+    (ll1.py y ll2.py leen las tablas de estaciones del INAMHI de la carpeta que
+    diga la variable ESTACIONES_48H)
+10. Un archivo por cantón y sombreado           junta.py  empaca.py  sombra.py  empaca.py
+11. Comprobación con los lugares reportados     enriq2.py
+
+El paso 6 lee solo los recortes que hacen falta de cada imagen, por internet, y tarda
+varias horas. El paso 4 usa cerca de 2 GB de memoria.
+
+calidad.py mide si una imagen sube y baja en todas partes a la vez: así se descartó la
+del 31 de mayo de 2026. Si aparece otra, se agrega a la lista en canton.py.

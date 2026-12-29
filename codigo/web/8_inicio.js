@@ -6,7 +6,10 @@ function ir(t,d){TAB=t;for(const b of $$('.tabs button')){const s=b.dataset.t===
   if(d)DOC=d;M.sel=-1;$('#ficha').hidden=true;if(M.ed){M.ed=null;cv.classList.remove('marca');barraEd()}
   if(t==='gente')$('#t-gente .mapa-z').prepend($('#mapa-caja'));if(t==='maquinas')$('#mapa-lugar2').append($('#mapa-caja'));pintaTodo();if(t==='gente'||t==='maquinas'){tam();t==='gente'?vistaIni():vistaTramos()}
   if(scrollY>$('.cab').offsetHeight)scrollTo(0,$('.cab').offsetHeight)}
-async function elige(c){E.canton=c;guarda();$('#canton').value=c;M.sel=-1;M.abierto=null;M.tramo=-1;M.ed=null;cv.classList.remove('marca');barraEd();$('#ficha').hidden=true;const p=calcula();let d;try{d=await abrir(c)}catch(e){falla('No se pudo abrir el mapa de este cantón.');return p}if(E.canton!==c)return;DAT=d;pintaTodo();if(TAB==='gente'||TAB==='maquinas'){tam();TAB==='gente'?vistaIni():vistaTramos()}await p}
+async function elige(c){E.canton=c;guarda();$('#canton').value=c;M.avV='';aVisor();M.sel=-1;M.abierto=null;M.tramo=-1;M.ed=null;cv.classList.remove('marca');barraEd();$('#ficha').hidden=true;const p=calcula();let d;try{d=await abrir(c)}catch(e){falla('No se pudo abrir el mapa de este cantón.');return p}if(E.canton!==c)return;DAT=d;pintaTodo();if(TAB==='gente'||TAB==='maquinas'){tam();TAB==='gente'?vistaIni():vistaTramos()}await p}
+// el visor publico, o el que la institucion haya puesto junto a su propio tablero
+let VISOR='https://pedrolozano120.github.io/antes-de-oscurecer/visor/';const aVisor=()=>{for(const a of $$('.a-visor'))a.href=`${VISOR}#c=${E.canton}`};
+if(/^https?:$/.test(location.protocol)&&!location.href.startsWith('https://pedrolozano120.github.io/'))fetch('visor/',{method:'HEAD',redirect:'error'}).then(r=>{if(r.ok){VISOR=new URL('visor/',location.href).href;aVisor()}}).catch(()=>{});
 $('#canton').innerHTML=['Esmeraldas','Manabí'].map(p=>`<optgroup label="${p}">${CAN.filter(a=>a.pr===p).sort((a,b)=>a.n.localeCompare(b.n,'es')).map(a=>`<option value="${a.c}">${esc(a.n)}</option>`).join('')}</optgroup>`).join('');
 const sinRep=()=>{if(REP){REP=null;olvida29()}};
 $('#canton').onchange=e=>{sinRep();elige(e.target.value)};
@@ -20,7 +23,15 @@ $('#b-29').onclick=los29;$('#p-29').value=E.prov||'';$('#p-29').onchange=e=>{E.p
 $('#tabla29').addEventListener('click',e=>{const f=e.target.closest('[data-c]');if(f){sinRep();elige(f.dataset.c);scrollTo({top:0,behavior:'smooth'})}});$('#tabla29').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=e.target.closest('[data-c]');if(f)f.click()}});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(TAB==='gente'||TAB==='maquinas')tam();if(RES&&TAB==='decidir')franja(RES.r,RES.m);if(TAB==='prueba')dispersa()},120)});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{colores();dibuja()});
-colores();ir('decidir');elige(E.canton);window.ADO=1;
+// lo que llega del visor en la direccion: #c=canton&n=nombre&s=codigos. Todo se comprueba, y el sector llega marcado en el mapa para que la persona lo revise
+const deDir=()=>{const q=new URLSearchParams(location.hash.slice(1)),c=q.get('c');return can(c)?{c,t:q.get('t')==='rio'?'río':'',n:texto(q.get('n')||'',52),K:(q.get('s')||'').split('.',800).filter(k=>/^\d{11}$/.test(k))}:null};
+async function llega(d){if(!d)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}sinRep();if(d.c!==E.canton)elige(d.c);if(!d.n||!d.K.length)return;
+  for(let i=0;i<200&&(!DAT||DAT.c!==d.c);i++)await new Promise(r=>setTimeout(r,100));if(!DAT||DAT.c!==d.c||E.canton!==d.c)return;
+  const I=[...new Set(d.K.map(k=>DAT.ix.get(d.c+k)).filter(i=>i!=null&&DAT.p[i]>0))],S=sectores();let n=d.n,k=2;while(S.some(s=>s.n===n))n=`${d.n} ${k++}`;
+  ir('gente');if(!I.length){M.avV=`Las manzanas de «${d.n}» que mandó el visor no están en este mapa. Márquelas aquí abajo.`;pintaGente();return}
+  empieza({n,i:I,r:0,t:d.t,q:'Elegido en el visor',av:'Viene del visor. Revise el mapa: un toque quita o agrega una manzana. Se guarda solo si toca «Listo».'});encuadra(I,700)}
+addEventListener('hashchange',()=>llega(deDir()));
+{const d=deDir();if(d)E.canton=d.c;colores();ir('decidir');elige(E.canton);llega(d)}window.ADO=1;
 // cada minuto se mueve el reloj. La lluvia se vuelve a leer cada 30 minutos, cada 5 si falto algo, y justo al pasar las 08:00, las 16:00 y las 18:00
 const tramo=()=>{const m=momentos();return m.d0+(m.n>=m.n0?2:m.n>=m.t16?1:0)};let TR=tramo(),vistoV=0;
 function pulso(){reloj();if(Date.now()-vistoV>12*H)buscaVersion();if(TAB==='noche'&&DAT&&DAT.c===E.canton)pintaLect();if(REP||cargando||!RES)return;const t=tramo(),falto=satE||proE||RES.r.sin>7||RES.r.corto;if(t===TR&&Date.now()-leido<(falto?5:30)*6e4)return;TR=t;if(T29&&TAB==='decidir')los29().finally(()=>calcula(1));else calcula(1)}

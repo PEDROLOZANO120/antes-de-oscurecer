@@ -1,4 +1,5 @@
 'use strict';
+if(![].at)Object.defineProperty(Array.prototype,'at',{value(i){return this[i<0?this.length+i:i]}});
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const lee=id=>JSON.parse($('#'+id).textContent),PAQ=lee('paq'),CAN=lee('can'),CMAP=lee('cmap'),PRU=lee('pru');
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -52,7 +53,7 @@ function abreGz(b){let p=10,w=0,q=0,n=0;const o=new Uint8Array(new DataView(b.bu
   return o}
 async function abrir(c){
   if(cacheD[c])return cacheD[c];
-  const[D,G]=await Promise.all([infla(PAQ[c]),abreLim()]);D.ox=-D.x0;D.oy=1e7-D.y0;D.PQ=G.de.get(c).P;D.pa=G.M[c][0];D.fu=new Map(G.M[c][1]);D.lab=D.lab.filter(l=>!/^(parroquia|cant[oó]n|provincia) /i.test(l[0]));
+  const[D,G]=await Promise.all([infla(PAQ[c]),abreLim()]);D.ox=-D.x0;D.oy=1e7-D.y0;D.PQ=G.de.get(c).P;D.pa=G.M[c][0];D.fu=new Map(G.M[c][1]);D.lab=D.lab.filter(l=>!/^(parroquia|cant[oó]n|provincia|predio) |^casa familia|^(manzana( \w)?|casa|urbanizaci[oó]n)$/i.test(l[0]));for(const r of D.ref)if(/^casa familia|^predio |^(manzana( \w)?|casa|urbanizaci[oó]n)$/i.test(r[0]))r[0]='';
   const ab=(v,o)=>{const a=new Int32Array(v.length-o);let x=0,y=0;for(let i=o;i<v.length;i+=2){x+=v[i];y+=v[i+1];a[i-o]=x;a[i-o+1]=y}return a};
   D.P=D.pol.map(v=>v?ab(v,0):null);D.B=D.P.map((a,i)=>{if(!a)return null;let q=[1e9,1e9,-1e9,-1e9];for(let j=0;j<a.length;j+=2){q[0]=Math.min(q[0],a[j]);q[1]=Math.min(q[1],a[j+1]);q[2]=Math.max(q[2],a[j]);q[3]=Math.max(q[3],a[j+1])}return q});
   D.LN=D.ln.map(v=>({k:v[0],a:ab(v,1)}));D.ix=new Map(D.id.map((k,i)=>[k,i]));delete D.pol;delete D.ln;secar(D);return cacheD[c]=D}

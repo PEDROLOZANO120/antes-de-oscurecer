@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src __SELLOS__; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://gibs.earthdata.nasa.gov https://api.open-meteo.com https://previous-runs-api.open-meteo.com https://pedrolozano120.github.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src __SELLOS__; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://gibs.earthdata.nasa.gov https://api.open-meteo.com https://previous-runs-api.open-meteo.com https://pedrolozano120.github.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101a34">
@@ -81,13 +81,13 @@
         <div class="ficha" id="ficha" hidden></div></div>
       <div class="leyenda"><div class="ley"><span><i style="background:var(--n3)"></i>Peligro mayor</span><span><i style="background:var(--n2)"></i>Peligro alto</span><span><i style="background:var(--n1)"></i>Para mirar</span><span><i style="background:var(--n0)"></i>Sin señal en el mapa</span><span><i style="background:var(--agua)"></i>Quebrada o río</span></div>
       <div class="ley"><span><svg width="34" height="12" aria-hidden="true"><path d="M0 6h34" stroke="var(--lim)" stroke-width="11" opacity=".17"/><path d="M0 6h34" stroke="var(--lim)" stroke-width="2.9" stroke-dasharray="16 4 2 4 2 4"/></svg>Límite de provincia</span><span><svg width="34" height="12" aria-hidden="true"><path d="M0 6h34" stroke="var(--lim)" stroke-width="7" opacity=".17"/><path d="M0 6h34" stroke="var(--lim)" stroke-width="2.1" stroke-dasharray="11 4 2 4"/></svg>De cantón</span><span><svg width="34" height="12" aria-hidden="true"><path d="M0 6h34" stroke="var(--lim)" stroke-width="1.3" stroke-dasharray="6 4"/></svg>De parroquia</span><span id="ley-pais" hidden><svg width="34" height="12" aria-hidden="true"><path d="M0 6h34" stroke="var(--lim)" stroke-width="11" opacity=".17"/><path d="M0 6h34" stroke="var(--lim)" stroke-width="3.2" stroke-dasharray="9 5"/></svg>Con Colombia</span></div>
-      <p class="nota" style="margin:.4em 0 0">El color sale de la pendiente y de la cercanía a quebradas. No muestra la inundación de los ríos ni adivina qué casa se va a caer. Círculo: poblado rural. Límites referenciales, del CONALI y el CNE.</p></div>
+      <p class="nota" style="margin:.4em 0 0">El color sale de la pendiente y de la cercanía a quebradas. No adivina qué casa se va a caer ni muestra la inundación de los ríos: esa está en el <a class="a-visor" href="https://pedrolozano120.github.io/antes-de-oscurecer/visor/" target="_blank" rel="noopener">visor</a>. Círculo: poblado rural. Límites referenciales, del CONALI y el CNE.</p></div>
     </div>
     <div>
       <div class="blq" style="margin-top:0"><h2 id="sal-t">Salen esta noche</h2><div id="total"></div><div id="cupos"></div></div>
       <div class="blq"><h2>Sectores</h2><p id="sect-n"></p><div id="sectores"></div>
         <div id="faltan"></div>
-        <div class="fila" style="margin-top:12px"><input type="text" id="nuevo-n" placeholder="Nombre del sector" aria-label="Nombre del sector nuevo" maxlength="60" style="flex:1 1 170px"><button class="btn" id="nuevo-b">Marcar en el mapa</button></div></div>
+        <div class="fila" style="margin-top:12px"><input type="text" id="nuevo-n" placeholder="Nombre del sector" aria-label="Nombre del sector nuevo" maxlength="60" style="flex:1 1 170px"><button class="btn" id="nuevo-b">Marcar en el mapa</button></div><p class="nota">¿El peligro es el río? Elija las manzanas en el <a class="a-visor" href="https://pedrolozano120.github.io/antes-de-oscurecer/visor/" target="_blank" rel="noopener">visor</a> y tráigalas con «Llevar al tablero».</p></div>
       <div class="blq"><h2>Para mirar hoy de día</h2><p>Manzanas de peligro mayor que no están en ningún sector. Un técnico busca grietas, postes inclinados y agua turbia. Van primero las que tienen más gente en la parte peligrosa.</p><div id="mirar"></div></div>
       <div class="blq"><h2>Guardar y compartir</h2><p>Los sectores quedan guardados en este navegador. Para llevarlos a otra computadora, use una copia. No escriba nombres ni teléfonos de personas.</p><div class="fila"><button class="btn sec" id="b-guarda">Guardar copia</button><button class="btn sec" id="b-abre">Abrir copia</button><input type="file" id="f-abre" accept=".json,application/json" hidden></div><p class="nota" id="copia-n" role="status"></p><p class="nota">¿La computadora es compartida? Al terminar, guarde su copia y <button class="btn lin" id="b-borra">borre todo de este navegador</button></p></div>
     </div>
@@ -125,7 +125,7 @@
 </section>
 
 <section id="t-prueba" role="tabpanel" aria-labelledby="p-prueba" hidden></section>
-<footer class="pie-g noimp"><span>Antes de oscurecer, versión __VER__, __FECHA__</span><button class="btn lin" data-ir="prueba" data-a="autoria">Autoría, uso libre y fuentes</button><button class="btn lin" data-ir="prueba" data-a="privacidad">Privacidad y seguridad</button><button class="btn lin" id="b-inst" hidden>Instalar en este equipo</button></footer>
+<footer class="pie-g noimp"><span>Antes de oscurecer, versión __VER__, __FECHA__</span><a class="a-visor" href="https://pedrolozano120.github.io/antes-de-oscurecer/visor/" target="_blank" rel="noopener">Visor: agua, lluvia y población</a><button class="btn lin" data-ir="prueba" data-a="autoria">Autoría, uso libre y fuentes</button><button class="btn lin" data-ir="prueba" data-a="privacidad">Privacidad y seguridad</button><button class="btn lin" id="b-inst" hidden>Instalar en este equipo</button></footer>
 </main>
 <div class="tt" id="tt" hidden></div>
 <script type="application/json" id="can">/*__CAN__*/</script>
