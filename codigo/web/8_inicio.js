@@ -1,5 +1,5 @@
 // ================= Arranque
-function pintaTodo(){pintaDecidir();if(!DAT||DAT.c!==E.canton)return;if(TAB==='gente')pintaGente();if(TAB==='noche')pintaNoche();if(TAB==='papeles')pintaPapeles();if(TAB==='prueba')pintaPrueba();if(TAB==='maquinas'){pintaTramos();dibuja()}}
+function pintaTodo(){pintaDecidir();if(!DAT||DAT.c!==E.canton)return;$('#ley-pais').hidden=DAT.c!=='0805';if(TAB==='gente')pintaGente();if(TAB==='noche')pintaNoche();if(TAB==='papeles')pintaPapeles();if(TAB==='prueba')pintaPrueba();if(TAB==='maquinas'){pintaTramos();dibuja()}}
 function ir(t,d){TAB=t;for(const b of $$('.tabs button')){const s=b.dataset.t===t;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;if(s){const p=b.parentElement,o=b.offsetLeft-p.offsetLeft;if(o<p.scrollLeft||o+b.offsetWidth>p.scrollLeft+p.clientWidth)p.scrollLeft=o-40}}for(const s of $$('main>section'))s.hidden=s.id!=='t-'+t;
   if(d)DOC=d;M.sel=-1;$('#ficha').hidden=true;if(M.ed){M.ed=null;cv.classList.remove('marca');barraEd()}
   if(t==='gente')$('#t-gente .mapa-z').prepend($('#mapa-caja'));if(t==='maquinas')$('#mapa-lugar2').append($('#mapa-caja'));pintaTodo();if(t==='gente'||t==='maquinas'){tam();t==='gente'?vistaIni():vistaTramos()}

@@ -1,4 +1,4 @@
-import sys,time
+import sys,time,re
 from playwright.sync_api import sync_playwright
 from comun import pagina
 U=pagina(); que=sys.argv[1]
@@ -25,7 +25,8 @@ with sync_playwright() as p:
     if que in('papel','papel29'):
         if que=='papel29': g.click('#b-29'); g.wait_for_function("()=>document.querySelector('#tabla29 table')",timeout=60000)
         g.click('.tabs [data-t=papeles]')
-        for d in (['cantones'] if que=='papel29' else ['plenaria','resolucion','mensajes','brigada','mirar','tramos','botella']): g.click(f'#doc-n [data-d={d}]'); g.wait_for_timeout(60); g.pdf(path=f'tomas/{d}.pdf',prefer_css_page_size=True,print_background=True)
+        for d in (['cantones'] if que=='papel29' else ['plenaria','resolucion','mensajes','brigada','mirar','tramos','botella','m_prov','m_canton','m_pob']):
+            g.click(f'#doc-n [data-d={d}]'); g.wait_for_selector('#hoja .lamina svg') if d[:2]=='m_' else g.wait_for_timeout(60); f=g.pdf(path=f'tomas/{d}.pdf',prefer_css_page_size=True,print_background=True); n=len(re.findall(rb'/Type\s*/Page\b',f)); t=g.inner_text('#hoja'); print(d,n,'hojas'); er+=[f'{d}: {n} hojas'] if d in('plenaria','m_prov','m_canton','m_pob') and n!=1 else []; er+=[f'{d}: dato vacío'] if re.search(r'NaN|undefined|\[object',t) else []
     if que in('movil','oscuro'):
         for k in ['decidir','gente','noche','maquinas','papeles','prueba']: g.click(f'.tabs [data-t={k}]'); g.wait_for_timeout(350); g.screenshot(path=f'tomas/{que}_{k}.png',full_page=True); w=g.evaluate("()=>[document.documentElement.scrollWidth,innerWidth]"); print(k,w,'DESBORDA' if w[0]>w[1] else 'ok')
     print('errores',er[:5] or 'ninguno'); b.close()

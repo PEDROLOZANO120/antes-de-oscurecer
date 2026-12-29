@@ -58,7 +58,7 @@
   </div>
   <div class="blq"><h2>Todos los cantones esta noche</h2><p>Para el COE provincial y la prefectura: qué cantón tiene que decidir hoy.</p>
     <div class="fila"><select class="c" id="p-29" aria-label="Provincia"><option value="">Las dos provincias (29)</option><option value="Esmeraldas">Solo Esmeraldas (7)</option><option value="Manabí">Solo Manabí (22)</option></select><button class="btn" id="b-29">Calcular</button><button class="btn sec" id="b-29p" hidden>Imprimir la lista</button></div>
-    <div class="rueda" id="tabla29"></div></div>
+    <div id="tabla29"></div></div>
 </section>
 
 <section id="t-gente" role="tabpanel" hidden>
@@ -66,10 +66,11 @@
     <div class="mapa" id="mapa-caja">
       <div class="marcando" id="marcando" hidden></div>
       <div class="lienzo"><canvas id="mapa" tabindex="0" aria-label="Mapa de manzanas del cantón. Use la lista de al lado para elegir sectores."></canvas>
-        <div class="zoom"><button id="z-mas" aria-label="Acercar">+</button><button id="z-men" aria-label="Alejar">−</button><button id="z-tod" aria-label="Ver los sectores" title="Ver los sectores"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div>
+        <div class="zoom"><button id="z-mas" aria-label="Acercar">+</button><button id="z-men" aria-label="Alejar">−</button><button id="z-tod" aria-label="Ver los sectores o todo el cantón" title="Ver los sectores o todo el cantón"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div>
         <div class="ficha" id="ficha" hidden></div></div>
       <div class="leyenda"><div class="ley"><span><i style="background:var(--n3)"></i>Peligro mayor</span><span><i style="background:var(--n2)"></i>Peligro alto</span><span><i style="background:var(--n1)"></i>Para mirar</span><span><i style="background:var(--n0)"></i>Sin señal en el mapa</span><span><i style="background:var(--agua)"></i>Quebrada o río</span></div>
-      <p class="nota" style="margin:.4em 0 0">El color sale de la pendiente y de la cercanía a quebradas. No muestra la inundación de los ríos ni adivina qué casa se va a caer. Círculo: poblado rural.</p></div>
+      <div class="ley"><span><svg width="34" height="12" aria-hidden="true"><path d="M0 6h34" stroke="var(--lim)" stroke-width="11" opacity=".17"/><path d="M0 6h34" stroke="var(--lim)" stroke-width="2.9" stroke-dasharray="16 4 2 4 2 4"/></svg>Límite de provincia</span><span><svg width="34" height="12" aria-hidden="true"><path d="M0 6h34" stroke="var(--lim)" stroke-width="7" opacity=".17"/><path d="M0 6h34" stroke="var(--lim)" stroke-width="2.1" stroke-dasharray="11 4 2 4"/></svg>De cantón</span><span><svg width="34" height="12" aria-hidden="true"><path d="M0 6h34" stroke="var(--lim)" stroke-width="1.3" stroke-dasharray="6 4"/></svg>De parroquia</span><span id="ley-pais" hidden><svg width="34" height="12" aria-hidden="true"><path d="M0 6h34" stroke="var(--lim)" stroke-width="11" opacity=".17"/><path d="M0 6h34" stroke="var(--lim)" stroke-width="3.2" stroke-dasharray="9 5"/></svg>Con Colombia</span></div>
+      <p class="nota" style="margin:.4em 0 0">El color sale de la pendiente y de la cercanía a quebradas. No muestra la inundación de los ríos ni adivina qué casa se va a caer. Círculo: poblado rural. Límites referenciales, del CONALI y el CNE.</p></div>
     </div>
     <div>
       <div class="blq" style="margin-top:0"><h2 id="sal-t">Salen esta noche</h2><div id="total"></div><div id="cupos"></div></div>
@@ -111,12 +112,13 @@
 </section>
 
 <section id="t-prueba" role="tabpanel" hidden></section>
-<footer class="pie-g noimp"><span>Antes de oscurecer, versión 1.0, 28 de diciembre de 2026</span><button class="btn lin" data-ir="prueba" data-a="autoria">Autoría, uso libre y fuentes</button></footer>
+<footer class="pie-g noimp"><span>Antes de oscurecer, versión 1.1, 28 de diciembre de 2026</span><button class="btn lin" data-ir="prueba" data-a="autoria">Autoría, uso libre y fuentes</button></footer>
 </main>
 <div class="tt" id="tt" hidden></div>
 <script type="application/json" id="can">/*__CAN__*/</script>
 <script type="application/json" id="cmap">/*__CMAP__*/</script>
 <script type="application/json" id="pru">/*__PRU__*/</script>
+<script type="application/json" id="lim">/*__LIM__*/</script>
 <script type="application/json" id="paq">/*__PAQ__*/</script>
 <script>/*__JS__*/</script>
 </body>

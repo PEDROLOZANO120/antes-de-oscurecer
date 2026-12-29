@@ -2,7 +2,7 @@
 
 Tablero para que el COE decida, a las 4 de la tarde, quién duerme hoy en otro lado por peligro de deslizamientos y aluviones. Cubre los 7 cantones de Esmeraldas y los 22 de Manabí, en Ecuador.
 
-**[Abrir el tablero](https://pedrolozano120.github.io/antes-de-oscurecer/)** · [Documento técnico en PDF](documento_tecnico.pdf) · [en Word](documento_tecnico.docx)
+**[Abrir el tablero](https://pedrolozano120.github.io/antes-de-oscurecer/)** · [Documento técnico en PDF](documento_tecnico.pdf) · [en Word](documento_tecnico.docx) · [28 mapas de Esmeraldas para imprimir](mapas_esmeraldas.pdf)
 
 > **No es una alerta oficial.** Apoya la decisión del COE. No reemplaza al INAMHI, a la Secretaría de Riesgos ni al ECU 911.
 
@@ -13,8 +13,10 @@ Tablero para que el COE decida, a las 4 de la tarde, quién duerme hoy en otro l
 - Mide la lluvia que ya cayó en 72 horas y la que se espera en la noche, por zonas de unos 11 km.
 - Dice si toca salir antes de oscurecer, preparar la salida o vigilar.
 - Muestra en el mapa qué manzanas están bajo una ladera o junto a una quebrada, y cuenta cuánta gente vive ahí.
+- Lleva los límites oficiales de provincia, cantón y parroquia, y dice en qué parroquia está cada manzana y cada sector.
 - Ordena las quebradas que conviene limpiar primero.
 - Llena ocho papeles listos para imprimir: hoja para la plenaria, resolución, mensajes, hojas de brigada y otros.
+- Dibuja mapas A3 de la provincia, de cada cantón y de cada poblado, con escala, norte, coordenadas y leyenda.
 
 Se abre en computadora o teléfono, sin instalar nada. También funciona como archivo, sin internet: en ese caso la lluvia se escribe a mano.
 
@@ -41,6 +43,7 @@ Se probó con 700 noches reales, de noviembre y diciembre de 2026, en 14 lugares
 - No dice qué casa se va a caer. Un técnico debe revisar cada sector.
 - El mapa señala bien las laderas, se queda corto en quebradas y no muestra la inundación de los ríos.
 - Las personas son las del Censo 2022.
+- Los límites de cantón y parroquia son referenciales. En dos sitios de San Lorenzo el INEC usa otra línea desde 2026.
 
 El documento técnico explica los datos, el método, las pruebas y lo que falta.
 
@@ -50,12 +53,13 @@ El documento técnico explica los datos, el método, las pruebas y lo que falta.
 |---|---|
 | `index.html` | El tablero completo, en un solo archivo |
 | `documento_tecnico.pdf`, `.docx` | Cómo se usa, cómo se elaboró y cómo se probó |
+| `mapas_esmeraldas.pdf` | 28 mapas A3: la provincia, sus 7 cantones y 20 de sus poblados |
 | `noches_probadas.csv` | Las 700 noches de prueba |
 | `codigo/` | Programa de la página, datos preparados, preparación y pruebas. Empiece por `codigo/LEEME.txt` |
 
 ## Datos
 
-Lluvia: IMERG de la NASA, por GIBS. Pronóstico: Open-Meteo (CC BY 4.0). Relieve: Copernicus GLO-30, © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto por COPERNICUS de la Unión Europea y la ESA. Personas y manzanas: INEC. Nombres de lugares: © colaboradores de OpenStreetMap (ODbL). Cada dato conserva las condiciones de su fuente.
+Lluvia: IMERG de la NASA, por GIBS. Pronóstico: Open-Meteo (CC BY 4.0). Relieve: Copernicus GLO-30, © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto por COPERNICUS de la Unión Europea y la ESA. Personas y manzanas: INEC. Límites: CONALI (cantones, noviembre de 2024; parroquias rurales, 2022) y CNE (parroquias urbanas, 2022); el de Sosote, del INEC. Nombres de lugares y costa de Colombia: © colaboradores de OpenStreetMap (ODbL). Cada dato conserva las condiciones de su fuente.
 
 ## Autoría y uso
 

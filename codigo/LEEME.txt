@@ -8,9 +8,12 @@ CAMBIAR LA PÁGINA
 1. Edite los archivos de «web» (página, estilo y programa) o de «datos».
 2. Desde esta carpeta:   python web/construir.py ../index.html
 3. Pruébela:             python pruebas/todas.py
-   Son 15 pruebas y tardan unos tres minutos. Necesitan Microsoft Edge, Python y
+   Son 18 pruebas y tardan unos tres minutos. Necesitan Microsoft Edge, Python y
    Playwright («pip install -r pruebas/requisitos.txt»).
    «etiquetas.py» revisa aparte los nombres del gráfico de noches.
+
+Para volver a imprimir los 28 mapas de Esmeraldas en un solo PDF:
+   python preparacion/mapas_pdf.py
 
 La regla está en web/1_base.js (REGLA y PLUV) y en web/5_noche.js (NOC). Si el INAMHI
 cambia un límite, cámbielo ahí y en los textos de web/6_papeles.js y web/7_prueba.js.
@@ -24,6 +27,11 @@ Todo se guarda en la carpeta «trabajo». Para usar otra: variable ADO_TRABAJO.
 Originales que hay que conseguir (no están aquí por su tamaño):
 - Marco Geoestadístico Nacional 2026 del INEC, en GeoPackage:
   trabajo/originales/MGN26_sirgas.gpkg (o la ruta que diga la variable ADO_MGN).
+- Límites, en trabajo/originales (o en las rutas que digan las variables):
+  LIMITE_PARROQUIAL_CONALI_CNE_2022.zip      ADO_PARROQUIAS
+  LIMITE_PROVINCIAL_CONALI_CNE_2022.zip      ADO_PROVINCIAS
+  ORGANIZACION_TERRITORIAL_CANTONAL.shp      ADO_CANTONES
+  Los publican el CONALI, el CNE y el Ministerio de Gobierno (datosabiertos.gob.ec).
 - Censo 2022 por manzana y localidad, base para Redatam del INEC: C:\censo2022.
 - Lluvia horaria de las estaciones del INAMHI, solo para comparar el satélite:
   trabajo/originales/estaciones_*.json (o la variable ADO_ESTACIONES), con esta forma:
@@ -75,7 +83,11 @@ Desde la carpeta «preparacion», en este orden:
 10. Paquete para la página (los sectores y albergues se editan en previos.py)
     python empaca.py
     python empaca2.py
-11. Comprobación de la regla
+11. Límites de provincia, cantón y parroquia
+    python costa_colombia.py     costa del país vecino, para no pintarla como mar
+    python limites.py            una sola red de líneas y la parroquia de cada manzana
+    python revisa_limites.py     la compara con las capas oficiales
+12. Comprobación de la regla
     python eventos.py            lluvia antes de cada muerte
     python regla_final.py        tabla de las 700 noches
     python hueco.py              la misma tabla, con el satélite atrasado seis horas
@@ -87,8 +99,8 @@ Desde la carpeta «preparacion», en este orden:
     python valida2.py            el mapa contra los sitios donde ya pasó algo
     python inamhi_vs_imerg.py    satélite contra estaciones
 
-Al final copie paquete2.json, cantones.json, cmap.json y prueba.json de trabajo/datos
-a «datos», y vuelva a armar la página.
+Al final copie paquete2.json, cantones.json, limites.json, cmap.json y prueba.json de
+trabajo/datos a «datos», y vuelva a armar la página.
 
 El pronóstico y los nombres de OpenStreetMap se actualizan en su origen, así que al
 repetir los pasos 2 y 8 puede haber diferencias pequeñas.

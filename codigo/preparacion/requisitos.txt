@@ -9,3 +9,5 @@ scipy
 numba
 requests
 pillow
+playwright
+pymupdf

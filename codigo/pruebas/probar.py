@@ -1,5 +1,5 @@
 # Prueba de uso: marcar sectores, cupos, guardia nocturna, repetir noches, 29 cantones, copias, papeles en PDF
-import sys,time,json
+import sys,time,json,re
 from playwright.sync_api import sync_playwright
 from comun import pagina
 U=pagina(); que=sys.argv[1]
@@ -23,5 +23,6 @@ with sync_playwright() as p:
         g.screenshot(path='tomas/rep.png'); g.click('#b-hoy'); g.wait_for_function(L,timeout=45000); print('hoy',est())
     if que=='todos':
         g.click('#b-29'); g.wait_for_function("()=>document.querySelector('#tabla29 table')",timeout=60000); print(g.inner_text('#tabla29 p')); print('\n'.join(g.evaluate("()=>[...document.querySelectorAll('#tabla29 tbody tr')].map(r=>r.innerText.replace(/\\s+/g,' '))"))); g.click('.tabs [data-t=papeles]')
-        for d in ['plenaria','resolucion','mensajes','brigada','mirar','tramos','botella','cantones']: g.click(f'#doc-n [data-d={d}]'); g.wait_for_timeout(100); g.emulate_media(media='print'); g.pdf(path=f'tomas/{d}.pdf',prefer_css_page_size=True,print_background=True); g.emulate_media(media='screen')
+        for d in ['plenaria','resolucion','mensajes','brigada','mirar','tramos','botella','cantones','m_prov','m_canton','m_pob']:
+            g.click(f'#doc-n [data-d={d}]'); g.wait_for_selector('#hoja .lamina svg') if d[:2]=='m_' else g.wait_for_timeout(100); g.emulate_media(media='print'); f=g.pdf(path=f'tomas/{d}.pdf',prefer_css_page_size=True,print_background=True); g.emulate_media(media='screen'); n=len(re.findall(rb'/Type\s*/Page\b',f)); t=g.inner_text('#hoja'); print(d,n,'hojas'); er+=[f'{d}: {n} hojas'] if d in('plenaria','m_prov','m_canton','m_pob') and n!=1 else []; er+=[f'{d}: dato vacío'] if re.search(r'NaN|undefined|\[object',t) else []
     print('errores',er[:5] or 'ninguno'); b.close()

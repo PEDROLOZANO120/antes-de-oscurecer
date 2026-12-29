@@ -24,13 +24,13 @@ const guarda=()=>{const j=JSON.stringify(E);let ok=1;try{localStorage.setItem(CL
 const can=c=>CAN.find(a=>a.c===c);if(!can(E.canton))E.canton='0801';
 
 // ---- datos del canton
-let DAT=null;const cacheD={};
+let DAT=null;const cacheD={},infla=async s=>JSON.parse(await new Response(new Blob([Uint8Array.from(atob(s),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
 async function abrir(c){
   if(cacheD[c])return cacheD[c];
-  const b=Uint8Array.from(atob(PAQ[c]),x=>x.charCodeAt(0)),D=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  const[D,G]=await Promise.all([infla(PAQ[c]),abreLim()]);D.ox=-D.x0;D.oy=1e7-D.y0;D.PQ=G.de.get(c).P;D.pa=G.M[c][0];D.fu=new Map(G.M[c][1]);D.lab=D.lab.filter(l=>!/^(parroquia|cant[oó]n|provincia) /i.test(l[0]));
   const ab=(v,o)=>{const a=new Int32Array(v.length-o);let x=0,y=0;for(let i=o;i<v.length;i+=2){x+=v[i];y+=v[i+1];a[i-o]=x;a[i-o+1]=y}return a};
   D.P=D.pol.map(v=>v?ab(v,0):null);D.B=D.P.map((a,i)=>{if(!a)return null;let q=[1e9,1e9,-1e9,-1e9];for(let j=0;j<a.length;j+=2){q[0]=Math.min(q[0],a[j]);q[1]=Math.min(q[1],a[j+1]);q[2]=Math.max(q[2],a[j]);q[3]=Math.max(q[3],a[j+1])}return q});
-  D.LN=D.ln.map(v=>({k:v[0],a:ab(v,1)}));D.ix=new Map(D.id.map((k,i)=>[k,i]));delete D.pol;delete D.ln;return cacheD[c]=D}
+  D.LN=D.ln.map(v=>({k:v[0],a:ab(v,1)}));D.ix=new Map(D.id.map((k,i)=>[k,i]));delete D.pol;delete D.ln;secar(D);return cacheD[c]=D}
 function aGeo(x,y){const a=6378137,f=1/298.257223563,k0=.9996,e2=f*(2-f),r=Math.sqrt(1-e2),e1=(1-r)/(1+r),ep=e2/(1-e2);x+=DAT.x0-5e5;y+=DAT.y0-1e7;
   const mu=y/k0/(a*(1-e2/4-3*e2*e2/64-5*e2**3/256)),p=mu+(1.5*e1-27*e1**3/32)*Math.sin(2*mu)+(21*e1*e1/16-55*e1**4/32)*Math.sin(4*mu)+151*e1**3/96*Math.sin(6*mu),s=Math.sin(p),C=ep*Math.cos(p)**2,T=Math.tan(p)**2,N=a/Math.sqrt(1-e2*s*s),R=a*(1-e2)/(1-e2*s*s)**1.5,D=x/(N*k0);
   return[(p-N*Math.tan(p)/R*(D*D/2-(5+3*T+10*C-4*C*C-9*ep)*D**4/24))*180/Math.PI,-81+(D-(1+2*T+C)*D**3/6)/Math.cos(p)*180/Math.PI]}
@@ -70,7 +70,7 @@ let PRO={},proE='',COP={};try{COP=JSON.parse(localStorage.getItem('ado_pro')||'{
 async function leePro(cs,m){
   const cl=REP?'r'+m.d0:'v'+m.d0,fal=[];for(const c of cs)can(c).z.forEach((z,i)=>{const p=PRO[cl+c+i];if(!p||(!REP&&Date.now()-p.h>H))fal.push([c,i,z])});if(!fal.length)return;
   proE='';const s=REP?'_previous_day1':'',u=`https://${REP?'previous-runs-api':'api'}.open-meteo.com/v1/forecast?latitude=${fal.map(a=>a[2][2])}&longitude=${fal.map(a=>a[2][3])}&hourly=precipitation${s}&models=${Object.values(MOD)}&timezone=America%2FGuayaquil&`+(REP?`start_date=${ymd(m.d0-24*H)}&end_date=${ymd(m.d0+36*H)}`:'past_days=2&forecast_days=3');
-  try{let j=await(await pide(u,30)).json();if(!Array.isArray(j))j=[j];
+  try{let j;for(let v=0;;v++)try{j=await(await pide(u,v?20:30)).json();break}catch(e){if(v||navigator.onLine===false)throw e;await new Promise(r=>setTimeout(r,1500))}if(!Array.isArray(j))j=[j];
     j.forEach((q,k)=>{const h=q.hourly,o={h:Date.now(),t0:Date.parse(h.time[0]+'Z')-EC,m:{}};for(const a in MOD){const v=h[`precipitation${s}_${MOD[a]}`];if(v&&v.some(x=>x!=null))o.m[a]=v}PRO[cl+fal[k][0]+fal[k][1]]=o;if(!REP)COP[fal[k][0]+fal[k][1]]=o});if(!REP)try{localStorage.setItem('ado_pro',JSON.stringify(COP))}catch(e){}
   }catch(e){proE='No se pudo leer el pronóstico';if(!REP)for(const[c,i]of fal){const o=COP[c+i];if(o&&!PRO[cl+c+i]&&Date.now()-o.h<24*H)PRO[cl+c+i]=o}}}
 function sumaP(p,a,t0,t1){const v=p&&p.m[a];if(!v)return null;let s=0,n=0;for(let i=0;i<v.length;i++){const t=p.t0+i*H;if(t>t0&&t<=t1&&v[i]!=null){s+=v[i];n++}}return n?s:null}
