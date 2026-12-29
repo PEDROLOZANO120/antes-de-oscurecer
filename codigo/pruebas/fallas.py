@@ -25,6 +25,15 @@ with sync_playwright() as p:
         ve('00:10, el reloj dice cuando amanece','Amanece a las 06:' in g.inner_text('#reloj'),g.inner_text('#reloj')); ve('00:10, pasos de noche','Cuente quién se quedó' in g.inner_text('#pasos'),g.inner_text('#pasos')[:200])
         g.click('.tabs [data-t=papeles]'); h=g.inner_text('#hoja'); ve('00:10, el papel dice de que noche es','Noche del 28 al 29' in h,h[:300])
         r=hora(g,'2026-12-29T07:50:00'); ve('07:50, todavia salir',r['e']=='salir' and r['orden'],r); r=hora(g,'2026-12-29T08:05:00'); ve('08:05, empieza otro dia sin la marca de ayer',r['e']!='salir' and not r['orden'],r); fin(g)
+        for cn,fr in(('0801','no obliga a sacar a más gente todavía'),('0802','no obliga a salir todavía')):
+            g=abre('2026-12-28T22:00:00',cn,mm=.05,ec=.1); r=g.evaluate(VE); ve(f'22:00 en {cn}, preparar: el texto no niega una orden vigente',r['e']=='preparar' and fr in r['b'] and 'No se dio la orden' not in r['b'],r['b'][:200]); fin(g)
+        g=abre('2026-12-28T16:05:00',mm=.05,ec=.1); D="()=>{const x=document.createElement('div');x.innerHTML=PAP.plenaria();return x.innerText+document.querySelector('#pasos').innerText}"; t=g.evaluate(D); ve('16:05: pide volver a mirar a las 17:00','revisa a las 17:00' in t and 'mirar a las 17:00' in t)
+        hora(g,'2026-12-28T17:40:00'); t=g.evaluate(D); ve('17:40: ya no pide mirar a las 17:00','17:00' not in t and 'revisa antes de las 18:00' in t and 'mirar antes de las 18:00' in t); fin(g)
+        TX="()=>{const x=document.createElement('div');x.innerHTML=PAP.mensajes();return[[...x.querySelectorAll('h2')].map(e=>e.textContent),x.textContent]}"
+        g=abre('2026-12-28T16:05:00',mm=.8,ec=1.6); h,t=g.evaluate(TX); ve('mensajes de la tarde: salir antes de las 6, y los de la noche quedan listos',h[0]=='WhatsApp: esta noche no se duerme ahí' and 'antes de las 6 de la tarde' in t and 'WhatsApp de noche: salgan ahora' in h,h)
+        hora(g,'2026-12-28T21:00:00'); h,t=g.evaluate(TX); ve('mensajes de la noche: salir ahora, sin hablar de las 6 de la tarde',h[0]=='WhatsApp de noche: salgan ahora' and h[1]=='Megáfono de noche: salgan ahora' and 'las 6 de la tarde' not in t and 'las seis' not in t and 'Quien siga ahí, salga ahora' in t,h)
+        g.evaluate("()=>{window.copia=t=>{window.ult=t}}"); g.click('.tabs [data-t=noche]'); g.click('#g-sen'); t=g.evaluate('()=>window.ult'); ve('el aviso por señales nombra el sector y la hora','Coquito Alto, cantón Esmeraldas, 21:00' in t and 'Hay señales' in t and 'salgan ahora' in t,t)
+        g.select_option('#g-sec','Otro lugar'); g.click('#g-sen'); t=g.evaluate('()=>window.ult'); ve('sin sector, deja el espacio para escribirlo','[lugar], cantón' in t,t[:80]); fin(g)
     if que=='satelite':
         g=abre('2026-12-28T16:05:00',mm=.8,ec=1.3); r=g.evaluate(VE); ve('completo',r['e']=='salir' and r['sin']==0,f"{r['p']} mm y {r['n']} mm"); fin(g)
         for f in(.5,.97):
