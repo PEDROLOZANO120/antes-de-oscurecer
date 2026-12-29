@@ -1,15 +1,20 @@
-Antes de oscurecer: código y datos (28 de diciembre de 2026)
+Antes de oscurecer: código y datos (versión 1.2, 29 de diciembre de 2026)
 
 Para usar el tablero no hace falta esta carpeta. Basta con abrir la página.
 
 
 CAMBIAR LA PÁGINA
 
-1. Edite los archivos de «web» (página, estilo y programa) o de «datos».
+1. Edite los archivos de «web» (página, estilo y programa) o de «datos». Si la va a
+   publicar, cambie también la versión y la fecha en datos/version.json.
 2. Desde esta carpeta:   python web/construir.py ../index.html
+   Este paso también pone el sello del programa. Si edita index.html directamente, el
+   navegador no lo ejecutará.
 3. Pruébela:             python pruebas/todas.py
-   Son 18 pruebas y tardan unos tres minutos. Necesitan Microsoft Edge, Python y
-   Playwright («pip install -r pruebas/requisitos.txt»).
+   Son 31 pruebas y tardan unos cuatro minutos. Necesitan Microsoft Edge, Python,
+   Playwright y Pillow («pip install -r pruebas/requisitos.txt»). Las de «fallas.py» y
+   «seguridad.py» usan lluvia inventada: qué pasa si el satélite o el pronóstico
+   fallan, de noche, con copias dañadas o sin internet.
    «etiquetas.py» revisa aparte los nombres del gráfico de noches.
 
 Para volver a imprimir los 28 mapas de Esmeraldas en un solo PDF:

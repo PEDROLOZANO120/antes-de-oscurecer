@@ -2,8 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src __SELLOS__; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://gibs.earthdata.nasa.gov https://api.open-meteo.com https://previous-runs-api.open-meteo.com https://pedrolozano120.github.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101a34">
+<meta name="version" content="__VER__">
 <title>Antes de oscurecer</title>
 <meta name="description" content="Tablero para que el COE decida, a las 4 de la tarde, quién duerme hoy en otro lado por peligro de deslizamientos y aluviones. Esmeraldas y Manabí, Ecuador. No es una alerta oficial.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_EC"><meta property="og:url" content="https://pedrolozano120.github.io/antes-de-oscurecer/">
@@ -19,20 +22,27 @@
   <div class="reloj" id="reloj" aria-live="off"></div>
 </div></header>
 <nav class="tabs"><div role="tablist" aria-label="Partes del tablero">
-  <button role="tab" data-t="decidir">Decidir hoy</button>
-  <button role="tab" data-t="gente">Quién sale</button>
-  <button role="tab" data-t="noche">Noche y regreso</button>
-  <button role="tab" data-t="maquinas">Limpiar quebradas</button>
-  <button role="tab" data-t="papeles">Papeles</button>
-  <button role="tab" data-t="prueba">Cómo se probó</button>
+  <button role="tab" id="p-decidir" aria-controls="t-decidir" data-t="decidir">Decidir hoy</button>
+  <button role="tab" id="p-gente" aria-controls="t-gente" data-t="gente">Quién sale</button>
+  <button role="tab" id="p-noche" aria-controls="t-noche" data-t="noche">Noche y regreso</button>
+  <button role="tab" id="p-maquinas" aria-controls="t-maquinas" data-t="maquinas">Limpiar quebradas</button>
+  <button role="tab" id="p-papeles" aria-controls="t-papeles" data-t="papeles">Papeles</button>
+  <button role="tab" id="p-prueba" aria-controls="t-prueba" data-t="prueba">Cómo se probó</button>
 </div></nav>
 <main>
 <p class="oficial noimp"><b>No es una alerta oficial.</b> Es un apoyo para que el COE decida. Siga lo que digan las autoridades y, en una emergencia, llame al 911.</p>
 <div class="alarma si" id="nosave" role="alert" hidden><b>Este navegador no está guardando lo que usted escribe.</b> Si cierra la página, se pierde. Anote también en papel, o abra el tablero en otro navegador.</div>
+<div class="alarma si" id="fallo" role="alert" hidden></div>
+<div class="alarma si" id="rel-mal" role="alert" hidden></div>
+<noscript><div class="alarma si"><b>Este tablero necesita JavaScript.</b> Actívelo en el navegador. Mientras tanto, la regla es esta: si en 72 horas cayeron 30 mm o más y esta noche se esperan 15 mm o más, se sale antes de oscurecer. También con 150 mm en 72 horas, o si lo piden las autoridades.</div></noscript>
+<div class="alarma si" id="viejo" role="alert" hidden><b>El tablero no pudo abrir en este navegador.</b> Actualícelo, o use Chrome, Edge, Firefox o Safari de 2022 en adelante. Mientras tanto, la regla es esta: si en 72 horas cayeron 30 mm o más y esta noche se esperan 15 mm o más, se sale antes de oscurecer. También con 150 mm en 72 horas, o si lo piden las autoridades.</div>
+<div class="aviso noimp" id="nueva" role="status" hidden></div>
+<div class="aviso noimp" id="marco" hidden>Está viendo el tablero dentro de otra página. Para saber que es el original, <a href="https://pedrolozano120.github.io/antes-de-oscurecer/" target="_blank" rel="noopener">ábralo directo</a>.</div>
+<div id="rep" class="noimp"></div>
 
-<section id="t-decidir" role="tabpanel">
+<section id="t-decidir" role="tabpanel" aria-labelledby="p-decidir">
   <div id="repite"></div>
-  <div class="banda" id="banda"></div>
+  <div class="banda" id="banda" role="status" aria-live="polite"></div>
   <div class="dos" id="medidores"></div>
   <div class="blq">
     <h2>La lluvia, de hace tres días a mañana</h2>
@@ -48,8 +58,9 @@
         <label class="chk"><input type="checkbox" id="f-orden"><span>La Secretaría de Riesgos, el ECU 911 o el COE provincial pidió evacuar hoy en mi cantón <small class="nota">(pasa a «Salir»)</small></span></label>
         <label class="chk"><input type="checkbox" id="f-aviso"><span>Hay advertencia de lluvias del INAMHI para esta noche <small class="nota">(como mínimo, «Preparar»)</small><span id="avi"></span></span></label>
         <details id="man-d"><summary>Poner mis propios datos de lluvia</summary>
-          <div class="campos"><label>Cayó en 72 horas (mm)<input type="number" id="f-p72" min="0" max="900" step="1" inputmode="decimal"><small>De un pluviómetro. Aquí el límite baja a 20 mm, porque el satélite suele marcar de más.</small></label>
-          <label>Se espera esta noche (mm)<input type="number" id="f-noche" min="0" max="500" step="1" inputmode="decimal"><small>De las 18:00 a las 08:00.</small></label></div>
+          <div class="campos"><label>Cayó en 72 horas (mm)<input type="number" id="f-p72" min="0" max="2000" step="any" inputmode="decimal"><small>De un pluviómetro. Aquí el límite baja a 20 mm, porque el satélite suele marcar de más.</small></label>
+          <label>Se espera esta noche (mm)<input type="number" id="f-noche" min="0" max="1000" step="any" inputmode="decimal"><small>De las 18:00 a las 08:00.</small></label></div>
+          <p class="mal" id="man-av" role="alert"></p>
           <button class="btn sec peq" id="f-borra">Borrar mis datos</button>
         </details>
       </div>
@@ -61,7 +72,7 @@
     <div id="tabla29"></div></div>
 </section>
 
-<section id="t-gente" role="tabpanel" hidden>
+<section id="t-gente" role="tabpanel" aria-labelledby="p-gente" hidden>
   <div class="mapa-z">
     <div class="mapa" id="mapa-caja">
       <div class="marcando" id="marcando" hidden></div>
@@ -78,17 +89,18 @@
         <div id="faltan"></div>
         <div class="fila" style="margin-top:12px"><input type="text" id="nuevo-n" placeholder="Nombre del sector" aria-label="Nombre del sector nuevo" maxlength="60" style="flex:1 1 170px"><button class="btn" id="nuevo-b">Marcar en el mapa</button></div></div>
       <div class="blq"><h2>Para mirar hoy de día</h2><p>Manzanas de peligro mayor que no están en ningún sector. Un técnico busca grietas, postes inclinados y agua turbia. Van primero las que tienen más gente en la parte peligrosa.</p><div id="mirar"></div></div>
-      <div class="blq"><h2>Guardar y compartir</h2><p>Los sectores quedan guardados en este navegador. Para llevarlos a otra computadora, use una copia.</p><div class="fila"><button class="btn sec" id="b-guarda">Guardar copia</button><button class="btn sec" id="b-abre">Abrir copia</button><input type="file" id="f-abre" accept=".json,application/json" hidden></div><p class="nota" id="copia-n"></p></div>
+      <div class="blq"><h2>Guardar y compartir</h2><p>Los sectores quedan guardados en este navegador. Para llevarlos a otra computadora, use una copia. No escriba nombres ni teléfonos de personas.</p><div class="fila"><button class="btn sec" id="b-guarda">Guardar copia</button><button class="btn sec" id="b-abre">Abrir copia</button><input type="file" id="f-abre" accept=".json,application/json" hidden></div><p class="nota" id="copia-n" role="status"></p><p class="nota">¿La computadora es compartida? Al terminar, guarde su copia y <button class="btn lin" id="b-borra">borre todo de este navegador</button></p></div>
     </div>
   </div>
 </section>
 
-<section id="t-noche" role="tabpanel" hidden>
+<section id="t-noche" role="tabpanel" aria-labelledby="p-noche" hidden>
   <div class="reja">
     <div class="blq" style="margin-top:0"><h2>Guardia con pluviómetro de botella</h2><p>El satélite llega 6 horas tarde y no sirve para la alarma de madrugada. La alarma es una botella en el barrio y alguien despierto que la lee cada media hora cuando llueve.</p>
-      <div class="campos"><label>Sector<select class="c" id="g-sec"></select></label><label>Hora<input type="time" id="g-h"></label><label>Nivel en la botella (mm)<input type="number" id="g-mm" min="0" max="400" step="1" inputmode="decimal"></label></div>
+      <div class="campos"><label>Sector<select class="c" id="g-sec"></select></label><label>Hora<input type="time" id="g-h"></label><label>Nivel en la botella (mm)<input type="number" id="g-mm" min="0" max="500" step="any" inputmode="decimal"></label></div>
       <label class="chk"><input type="checkbox" id="g-vac"><span>Vacié la botella después de leer</span></label>
       <div class="fila"><button class="btn" id="g-ok">Anotar lectura</button><button class="btn lin" id="g-bor">Borrar lecturas de este sector</button></div>
+      <p class="mal" id="g-av" role="alert"></p>
       <div id="g-res"></div><div class="rueda"><table id="g-tab"></table></div></div>
     <div class="blq" style="margin-top:0"><h2>Salen aunque la botella no llegue</h2>
       <ul class="senal"><li>La quebrada <b>baja de golpe</b> mientras sigue lloviendo: puede estar tapada arriba.</li><li>El agua se pone <b>espesa o turbia</b>, o trae palos y piedras.</li><li>Suena como <b>camión o trueno</b> que no para.</li><li>Se abren <b>grietas</b>, se traban puertas, se inclinan postes o árboles.</li><li>Se inunda la <b>primera calle</b> del sector.</li></ul>
@@ -100,19 +112,19 @@
     <p class="nota">Criterio propuesto; lo debe validar un técnico de riesgos. Lo de las 3 horas viene de cómo Japón reabre sus carreteras de montaña.</p></div>
 </section>
 
-<section id="t-maquinas" role="tabpanel" hidden>
+<section id="t-maquinas" role="tabpanel" aria-labelledby="p-maquinas" hidden>
   <div class="mapa-z"><div id="mapa-lugar2"></div>
     <div class="blq" style="margin-top:0"><h2>Qué quebrada limpiar primero</h2><p>Ordenadas por la gente que vive a menos de 70 metros del cauce y casi a su nivel. Con pocas máquinas, se empieza por arriba de la lista.</p>
       <p class="nota">Limpiar baja el desborde, pero no detiene un aluvión: la gente igual sale. El cauce viene de un relieve de 30 metros; confírmelo en el terreno antes de mandar la máquina.</p><div id="tramos"></div></div></div>
 </section>
 
-<section id="t-papeles" role="tabpanel" hidden>
+<section id="t-papeles" role="tabpanel" aria-labelledby="p-papeles" hidden>
   <div class="docs"><nav id="doc-n" aria-label="Papeles"></nav>
     <div><div class="fila noimp" style="margin-bottom:12px"><button class="btn" id="b-imp">Imprimir o guardar en PDF</button><span class="nota" id="doc-a"></span></div><article class="hoja" id="hoja"></article></div></div>
 </section>
 
-<section id="t-prueba" role="tabpanel" hidden></section>
-<footer class="pie-g noimp"><span>Antes de oscurecer, versión 1.1, 28 de diciembre de 2026</span><button class="btn lin" data-ir="prueba" data-a="autoria">Autoría, uso libre y fuentes</button></footer>
+<section id="t-prueba" role="tabpanel" aria-labelledby="p-prueba" hidden></section>
+<footer class="pie-g noimp"><span>Antes de oscurecer, versión __VER__, __FECHA__</span><button class="btn lin" data-ir="prueba" data-a="autoria">Autoría, uso libre y fuentes</button><button class="btn lin" data-ir="prueba" data-a="privacidad">Privacidad y seguridad</button><button class="btn lin" id="b-inst" hidden>Instalar en este equipo</button></footer>
 </main>
 <div class="tt" id="tt" hidden></div>
 <script type="application/json" id="can">/*__CAN__*/</script>
@@ -121,5 +133,6 @@
 <script type="application/json" id="lim">/*__LIM__*/</script>
 <script type="application/json" id="paq">/*__PAQ__*/</script>
 <script>/*__JS__*/</script>
+<script>if(!window.ADO)document.getElementById('viejo').hidden=false</script>
 </body>
 </html>

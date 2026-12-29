@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Antes de oscurecer",
+  "short_name": "Antes de oscurecer",
+  "description": "Tablero para decidir cada tarde quién sale de su casa antes de la lluvia. Manabí y Esmeraldas.",
+  "lang": "es-EC",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8ecf3",
+  "theme_color": "#101a34",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

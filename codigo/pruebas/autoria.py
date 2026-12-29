@@ -11,7 +11,7 @@ elif que.startswith('http'): U=que; que='web'
 else: U=pagina()
 L="()=>typeof RES!=='undefined'&&RES&&!cargando&&DAT&&DAT.c===E.canton"
 with sync_playwright() as p:
-    b=p.chromium.launch(channel='msedge',headless=True); c=b.new_context(viewport={'width':1360,'height':900},locale='es-EC',timezone_id='America/Guayaquil',accept_downloads=True); g=c.new_page(); er=[]; g.on('console',lambda m:er.append(m.text) if m.type=='error' else None); g.on('pageerror',lambda e:er.append('EXC '+str(e))); g.on('requestfailed',lambda r:er.append('RED '+r.url[:90]))
+    b=p.chromium.launch(channel='msedge',headless=True); c=b.new_context(viewport={'width':1360,'height':900},locale='es-EC',timezone_id='America/Guayaquil',accept_downloads=True); g=c.new_page(); er=[]; g.on('console',lambda m:er.append(m.text) if m.type=='error' and 'version.json' not in str(m.location) else None); g.on('pageerror',lambda e:er.append('EXC '+str(e))); g.on('requestfailed',lambda r:er.append('RED '+r.url[:90]))
     g.goto(U); g.wait_for_function(L,timeout=45000); print(U[:60],'|',g.inner_text('#banda h1'),g.evaluate("()=>[Math.round(RES.r.p72),Math.round(RES.r.noche*10)/10,RES.r.nom]"))
     for k in ['decidir','gente','noche','maquinas','papeles','prueba']: g.click(f'.tabs [data-t={k}]'); g.wait_for_timeout(120); assert g.is_visible('.oficial') and g.is_visible('.pie-g'),k
     g.click('.tabs [data-t=decidir]'); g.click('.pie-g button'); g.wait_for_timeout(500); r=g.evaluate("()=>{const r=document.querySelector('#autoria').getBoundingClientRect();return[TAB,Math.round(r.top),innerHeight]}"); print('enlace de autoria ->',r); assert r[0]=='prueba' and 0<r[1]<r[2]

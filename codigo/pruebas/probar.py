@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 from comun import pagina
 U=pagina(); que=sys.argv[1]
 with sync_playwright() as p:
-    b=p.chromium.launch(channel='msedge',headless=True); c=b.new_context(viewport={'width':1360,'height':900},locale='es-EC',timezone_id='America/Guayaquil',accept_downloads=True); g=c.new_page(); er=[]; g.on('console',lambda m:er.append(m.text) if m.type=='error' else None); g.on('pageerror',lambda e:er.append('EXC '+str(e)+str(e.stack)[:300])); g.on('dialog',lambda d:d.accept())
+    b=p.chromium.launch(channel='msedge',headless=True); c=b.new_context(viewport={'width':1360,'height':900},locale='es-EC',timezone_id='America/Guayaquil',accept_downloads=True); g=c.new_page(); er=[]; g.on('console',lambda m:er.append(m.text) if m.type=='error' and 'version.json' not in str(m.location) else None); g.on('pageerror',lambda e:er.append('EXC '+str(e)+str(e.stack)[:300])); g.on('dialog',lambda d:d.accept())
     g.goto(U); L="()=>typeof RES!=='undefined'&&RES&&!cargando&&DAT&&DAT.c===E.canton"; g.wait_for_function(L,timeout=45000); est=lambda:g.evaluate("()=>({c:can(E.canton).n,est:RES.r.est,p72:Math.round(RES.r.p72),noche:Math.round(RES.r.noche*10)/10,zona:RES.r.nom,h1:document.querySelector('#banda h1').textContent,sin:RES.r.sin})")
     if que=='uso':
         print(est()); g.screenshot(path='tomas/uso0.png'); g.click('.tabs [data-t=gente]'); print('total',g.inner_text('#total')[:120].replace('\n',' | '))
