@@ -34,6 +34,8 @@ async function trae(n){if(EMB)return b64(EMB[n]);for(let k=0;;k++)try{const r=aw
 function varis(b){const o=[];let v=0,m=1;for(let i=0;i<b.length;i++){v+=(b[i]&127)*m;if(b[i]&128)m*=128;else{o.push(v);v=0;m=1}}return o}
 const sumas=a=>{for(let i=1;i<a.length;i++)a[i]+=a[i-1];return a};
 let COM=null,LIM=null,CAN=[],DAT=null;const cacheD=new Map();
+// con internet lento la pagina se ve antes que los datos: hasta que lleguen, tocar un mapa o un boton no hace nada
+for(const t of['click','change','input','keydown','pointerdown','pointermove','pointerup'])addEventListener(t,e=>{if(!DAT&&e.target.closest&&e.target.closest('#agua,main'))e.stopPropagation()},true);
 async function abreComun(){const j=JSON.parse(new TextDecoder().decode(await desc(await trae('comun.gz'))));COM=j;CAN=j.can;armaLim(j.lim)}
 async function abrir(c){
   if(cacheD.has(c)){const d=cacheD.get(c);cacheD.delete(c);cacheD.set(c,d);return d}

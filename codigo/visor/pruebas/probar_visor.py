@@ -77,6 +77,22 @@ def cae(b):
     for cuerpo, que in (('{"error":true}', 'respuesta con otra forma'), ('<html>', 'respuesta que no es de datos')):
         x, g, E = abre(b, red=responde(cuerpo)); dice(que + ': no inventa', espera(g, "!!LLU.e&&!LLU.r")); x.close()
 
+# toca todo lo que se ve: botones, listas, casillas y mapas
+TOCA = r"""()=>{let n=0;for(const e of document.querySelectorAll('button,select,input,canvas')){if(!e.getBoundingClientRect().width||e.id==='canton')continue;const da=t=>e.dispatchEvent(new Event(t,{bubbles:true}));if(e.tagName==='SELECT'){const o=[...e.options].filter(o=>!o.disabled);if(o.length)e.value=o[n%o.length].value;da('input');da('change')}else if(e.tagName==='INPUT'&&/range|text|search|number/.test(e.type)){e.value=e.type==='range'?e.max:e.type==='number'?'5':'San';da('input');da('change')}else if(e.tagName==='CANVAS'){const r=e.getBoundingClientRect();for(const t of['pointerdown','pointermove','pointerup'])e.dispatchEvent(new PointerEvent(t,{bubbles:true,pointerId:1,clientX:r.x+r.width/2,clientY:r.y+r.height/2}));e.dispatchEvent(new KeyboardEvent('keydown',{key:'+',bubbles:true}))}else if(e.type!=='file')e.click();n++}return n}"""
+def lento(b):
+    'internet lento: girar el telefono o tocar todo antes de que lleguen los datos no da fallas'
+    x = b.new_context(viewport=dict(width=390, height=800), is_mobile=True, has_touch=True, service_workers='block'); x.route('https://api.open-meteo.com/**', lluvia); T = []
+    def tarda(r):
+        T.append(r.request.url); time.sleep(1.2); r.continue_()
+    x.route('**/datos/*.gz*', tarda); g = x.new_page(); E = []; g.on('pageerror', lambda e: E.append('ERROR ' + str(e)[:200])); g.on('console', lambda m: E.append(m.text[:200]) if m.type == 'error' else None)
+    g.goto(U + '#c=0801', wait_until='commit'); t = time.time(); n = 0
+    while time.time() - t < 12:
+        g.evaluate("()=>{if(document.body){dispatchEvent(new Event('resize'));scrollBy(0,40)}}"); n += g.evaluate(TOCA) if g.evaluate("typeof DAT!=='undefined'&&!DAT") else 0; g.wait_for_timeout(120)
+        if g.evaluate('window.LISTO===1'): break
+    g.set_viewport_size(dict(width=800, height=390)); g.wait_for_timeout(500); dice('abre después de ' + str(n) + ' toques', n > 30 and len(T) >= 2 and espera(g, 'window.LISTO===1') and g.evaluate("DAT.c==='0801'")); dice('no dice que algo falló', g.evaluate("$('#fallo').hidden")); dice('sin errores', not E, str(E[:3]))
+    # se cambia de canton cuando el primero todavia no llega: gana el ultimo que se eligio
+    g.goto('about:blank'); g.goto(U + '#c=0801', wait_until='commit'); espera(g, "document.querySelectorAll('#canton option').length===29"); antes = g.evaluate('!DAT'); g.select_option('#canton', '1303'); ok = espera(g, "!!DAT&&DAT.c==='1303'&&!!LLU.r"); g.wait_for_timeout(1500)
+    dice('cambiar de cantón antes de tiempo', antes and ok and g.evaluate("DAT.c==='1303'&&$('#canton').value==='1303'&&$('#tit').textContent.includes('Chone')"), g.inner_text('#tit')); dice('sin errores al cambiar', not E and g.evaluate("$('#fallo').hidden"), str(E[:3])); x.close()
 def descargas(b):
     'las cinco tablas se bajan y traen lo que dicen'
     x, g, E = abre(b, accept_downloads=True); espera(g, '!!LLU.r'); g.evaluate("elige('1303')"); espera(g, "DAT.c==='1303'"); N = g.evaluate("({parr:DAT.PA.length,agua:DAT.D.length,manz:DAT.id.length,rep:DAT.rp.reduce((a,r)=>a+Math.max(1,r.x.length),0),llu:29})")
@@ -110,7 +126,7 @@ def sello(b):
     x, g, E = abre(b, antes="try{Object.defineProperty(window,'localStorage',{get(){throw Error('no')}})}catch(e){}"); dice('abre aunque el navegador no deje guardar', g.listo and not [e for e in E if 'ERROR' in e], str(E[:3])); x.close()
     x, g, E = abre(b, U + '#c=%3Cscript%3E'); dice('una dirección rara abre el cantón de siempre', g.listo and g.evaluate("CAN.some(c=>c.c===DAT.c)")); x.close()
 
-T = dict(cantones=cantones, sinred=sinred, guardado=guardado, viejo=viejo, cae=cae, descargas=descargas, teclado=teclado, telefono=telefono, sello=sello)
+T = dict(cantones=cantones, sinred=sinred, guardado=guardado, viejo=viejo, cae=cae, lento=lento, descargas=descargas, teclado=teclado, telefono=telefono, sello=sello)
 with sync_playwright() as p:
     b = p.chromium.launch(channel='msedge', headless=True)
     for n in sys.argv[1:] or T:

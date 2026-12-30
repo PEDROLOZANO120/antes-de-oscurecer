@@ -10,7 +10,7 @@ class Mapa{
   MP(a,b){return[(a-this.w/2)/this.v.k+this.v.cx,this.v.cy-(b-this.h/2)/this.v.k]}
   get D(){return this.o.D?this.o.D():DAT}
   tam(){const r=this.cv.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width||!r.height)return false;if(this.w===r.width&&this.h===r.height&&this.d===d)return true;this.w=r.width;this.h=r.height;this.d=d;this.cv.width=Math.round(r.width*d);this.cv.height=Math.round(r.height*d);return true}
-  dibuja(){for(const m of this.g)if(!m.pend)m.pend=requestAnimationFrame(()=>{m.pend=0;if(!m.D||!m.tam())return;const c=m.c;c.setTransform(m.d,0,0,m.d,0,0);c.globalAlpha=1;c.setLineDash([]);m.oc=[[0,0,62,152]];m.pinta(m,c,m.D)})}
+  dibuja(){for(const m of this.g)if(!m.pend)m.pend=requestAnimationFrame(()=>{m.pend=0;if(!LIM||!m.D||!m.tam())return;const c=m.c;c.setTransform(m.d,0,0,m.d,0,0);c.globalAlpha=1;c.setLineDash([]);m.oc=[[0,0,62,152]];m.pinta(m,c,m.D)})}
   get f(){const D=this.D,v=this.v;return[v.k,((D.ox||0)-v.cx)*v.k+this.w/2,(v.cy-(D.oy||0))*v.k+this.h/2]}     // de metros UTM a pantalla
   get vb(){const D=this.D,[a,b]=this.MP(0,0),[c,d]=this.MP(this.w,this.h);return[a-(D.ox||0),d-(D.oy||0),c-(D.ox||0),b-(D.oy||0)]}
   caja(q,min=500,mar=1.12){this.tam();const w=Math.max(min,q[2]-q[0])*mar,h=Math.max(min,q[3]-q[1])*mar;this.v.cx=(q[0]+q[2])/2;this.v.cy=(q[1]+q[3])/2;this.v.k=Math.min(this.w/w,this.h/h)||.01;this.dibuja()}
